@@ -18,8 +18,6 @@ public class DeleteMedicineServlet extends HttpServlet {
         DeleteMedicineCommand command =
         new DeleteMedicineCommand();
 
-        command.execute(request);
-
-        response.sendRedirect("home.jsp");
+        command.execute(request, response);
     }
 }

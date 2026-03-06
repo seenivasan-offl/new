@@ -2,6 +2,8 @@ package com.medical.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.util.Properties;
+import java.io.InputStream;
 
 public class DBConnection {
 
@@ -11,15 +13,22 @@ public class DBConnection {
 
         try {
 
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Properties prop = new Properties();
 
-            con = DriverManager.getConnection(
-                "jdbc:oracle:thin:@10.54.6.8:7867:IOBDB",
-                "isl",
-                "isl"
-            );
+            InputStream input =
+            DBConnection.class.getClassLoader()
+            .getResourceAsStream("db.properties");
 
-            System.out.println("Oracle Connected");
+            prop.load(input);
+
+            String driver = prop.getProperty("db.driver");
+            String url = prop.getProperty("db.url");
+            String username = prop.getProperty("db.username");
+            String password = prop.getProperty("db.password");
+
+            Class.forName(driver);
+
+            con = DriverManager.getConnection(url, username, password);
 
         } catch (Exception e) {
             e.printStackTrace();

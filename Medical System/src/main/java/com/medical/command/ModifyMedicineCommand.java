@@ -7,22 +7,46 @@ import com.medical.dto.MedicineDTO;
 
 public class ModifyMedicineCommand {
 
-    public void execute(HttpServletRequest request) {
+	public boolean execute(HttpServletRequest request) {
 
-        MedicineDTO dto = new MedicineDTO();
+	    String medIdStr = request.getParameter("medId");
 
-        dto.setMedId(Integer.parseInt(request.getParameter("medId")));
-        dto.setMedName(request.getParameter("medName"));
-        dto.setMedType(request.getParameter("medType"));
-        dto.setDosage(request.getParameter("dosage"));
-        dto.setPrice(Double.parseDouble(request.getParameter("price")));
-        dto.setQuantity(Integer.parseInt(request.getParameter("quantity")));
-        dto.setManufacturer(request.getParameter("manufacturer"));
-        dto.setExpiryDate(request.getParameter("expiryDate"));
-        dto.setDescription(request.getParameter("description"));
+	    if(medIdStr == null || medIdStr.trim().isEmpty()){
+	        request.setAttribute("errorMsg","Please enter Medicine ID.");
+	        return false;
+	    }
 
-        MedicineDAO dao = new MedicineDAO();
+	    int medId = Integer.parseInt(medIdStr);
 
-        dao.modifyMedicine(dto);
-    }
+	    MedicineDAO dao = new MedicineDAO();
+
+	    boolean exists = dao.checkMedicineExists(medId);
+
+	    if(!exists){
+
+	        request.setAttribute("errorMsg",
+	        "Medicine ID not available.");
+
+	        return false;
+	    }
+
+	    MedicineDTO dto = new MedicineDTO();
+
+	    dto.setMedId(medId);
+	    dto.setMedName(request.getParameter("medName"));
+	    dto.setMedType(request.getParameter("medType"));
+	    dto.setDosage(request.getParameter("dosage"));
+	    dto.setPrice(Double.parseDouble(request.getParameter("price")));
+	    dto.setQuantity(Integer.parseInt(request.getParameter("quantity")));
+	    dto.setManufacturer(request.getParameter("manufacturer"));
+	    dto.setExpiryDate(request.getParameter("expiryDate"));
+	    dto.setDescription(request.getParameter("description"));
+
+	    dao.modifyMedicine(dto);
+
+	    request.setAttribute("successMsg",
+	    "Medicine modified successfully.");
+
+	    return true;
+	}
 }

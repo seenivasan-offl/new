@@ -33,4 +33,3 @@ public class VerifyMedicineServlet extends HttpServlet {
     }
  }
 }
-}

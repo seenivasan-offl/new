@@ -20,6 +20,14 @@ public class VerifyMedicineCommand {
         MedicineDAO dao = new MedicineDAO();
 
         String createdBy = dao.getCreatedBy(medId);
+        
+        if(createdBy == null){
+
+            request.setAttribute("errorMsg",
+            "Medicine ID not available.");
+
+            return false;
+        }
 
         if(loginUser.equals(createdBy)){
 

@@ -1,13 +1,40 @@
 <%@ page session="true" %>
 
+<%
+String user = (String) session.getAttribute("userId");
+
+if(user == null){
+    response.sendRedirect("login.jsp");
+    return;
+}
+%>
 <html>
 <head>
 <title>Modify Medicine</title>
+<link rel="stylesheet" href="./css/Style.css">
+
 </head>
 
 <body>
 
+<div class="form-container">
 <h2>Modify Medicine</h2>
+<%
+String error = (String) request.getAttribute("errorMsg");
+String message = (String) request.getAttribute("successMsg");
+
+if(error != null){
+%>
+<p style="color:red;"><%= error %></p>
+<%
+}
+
+if(message != null){
+%>
+<p style="color:green;"><%= message %></p>
+<%
+}
+%>
 
 <form action="modifyMedicine" method="post">
 
@@ -49,5 +76,10 @@ Description :
 
 </form>
 
+<br>
+
+<button onclick="location.href='home.jsp'">Back</button>
+
+</div>
 </body>
 </html>

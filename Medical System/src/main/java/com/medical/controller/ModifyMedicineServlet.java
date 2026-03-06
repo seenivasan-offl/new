@@ -20,6 +20,9 @@ public class ModifyMedicineServlet extends HttpServlet {
 
         command.execute(request);
 
-        response.sendRedirect("home.jsp");
+        RequestDispatcher rd =
+        request.getRequestDispatcher("modifyMedicine.jsp");
+
+        rd.forward(request, response);
     }
 }

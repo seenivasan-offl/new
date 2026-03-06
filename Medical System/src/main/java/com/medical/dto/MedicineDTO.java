@@ -17,8 +17,10 @@ public class MedicineDTO {
     private String expiryDate;
     private String description;
     private String createdBy;
+    private String status;
 
-    public String getMedName() { return medName; }
+    
+	public String getMedName() { return medName; }
     public void setMedName(String medName) { this.medName = medName; }
 
     public String getMedType() { return medType; }
@@ -44,4 +46,10 @@ public class MedicineDTO {
 
     public String getCreatedBy() { return createdBy; }
     public void setCreatedBy(String createdBy) { this.createdBy = createdBy; }
+    public String getStatus() {
+		return status;
+	}
+	public void setStatus(String status) {
+		this.status = status;
+	}
 }

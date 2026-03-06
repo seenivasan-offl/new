@@ -1,4 +1,6 @@
 package com.medical.dao;
+import java.util.ArrayList;
+import java.util.List;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -62,23 +64,53 @@ public class MedicineDAO {
         }
     }
     
-    public void deleteMedicine(int medId) {
+    
+    public boolean deleteMedicine(int medId) {
 
-        try {
+        boolean result = false;
 
-            Connection con = DBConnection.getConnection();
-
-            PreparedStatement ps =
-            con.prepareStatement(IQuery.DELETE_MEDICINE);
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps =
+             con.prepareStatement(IQuery.DELETE_MEDICINE)) {
 
             ps.setInt(1, medId);
 
-            ps.executeUpdate();
+            int rows = ps.executeUpdate();
 
-        } catch(Exception e){
+            if (rows > 0) {
+                result = true;
+            }
+
+        } catch (Exception e) {
             e.printStackTrace();
         }
+
+        return result;
     }
+    
+    public String getMedicineStatus(int medId) {
+
+        String status = null;
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps =
+             con.prepareStatement("SELECT STATUS FROM MEDICINE_MASTER WHERE MED_ID=?")) {
+
+            ps.setInt(1, medId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                status = rs.getString("STATUS");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return status;
+    }
+    
     public void verifyMedicine(int medId, String user) {
 
         try {
@@ -122,4 +154,74 @@ public class MedicineDAO {
 
         return createdBy;
     }
+    
+    public List<MedicineDTO> getAllMedicines(){
+
+        List<MedicineDTO> list = new ArrayList<>();
+
+        try{
+
+            Connection con = DBConnection.getConnection();
+
+            PreparedStatement ps =
+            con.prepareStatement(IQuery.GET_ALL_MEDICINES);
+
+            ResultSet rs = ps.executeQuery();
+
+            while(rs.next()){
+
+                MedicineDTO dto = new MedicineDTO();
+
+                dto.setMedId(rs.getInt("MED_ID"));
+                dto.setMedName(rs.getString("MED_NAME"));
+                dto.setMedType(rs.getString("MED_TYPE"));
+                dto.setDosage(rs.getString("DOSAGE"));
+                dto.setPrice(rs.getDouble("PRICE"));
+                dto.setQuantity(rs.getInt("QUANTITY"));
+                dto.setManufacturer(rs.getString("MANUFACTURER"));
+                dto.setExpiryDate(rs.getString("EXPIRY_DATE"));
+                dto.setDescription(rs.getString("DESCRIPTION"));
+                dto.setCreatedBy(rs.getString("CREATED_BY"));
+                dto.setStatus(rs.getString("STATUS"));
+
+                list.add(dto);
+            }
+
+            
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
+        return list;
+    }
+    public boolean checkMedicineExists(int medId){
+
+        boolean exists = false;
+
+        try{
+
+            Connection con = DBConnection.getConnection();
+
+            String sql =
+            "select med_id from medicine_master where med_id=?";
+
+            PreparedStatement ps =
+            con.prepareStatement(sql);
+
+            ps.setInt(1, medId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next()){
+                exists = true;
+            }
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
+        return exists;
+    }
+    
 }

@@ -1,14 +1,16 @@
 <%@ page session="true" %>
 
+
 <html>
 <head>
 <title>Home</title>
+<link rel="stylesheet" href="./css/Style.css">
 </head>
 
 <body>
-
+<div class="form-container">
 <div style="text-align:center;">
-<h2>Medical System Home</h2>
+<h2>Medical System</h2>
 </div>
 
 <%
@@ -51,7 +53,7 @@ Welcome :
 <br><br>
 
 <div style="text-align:center;">
-<a href="inquiry.jsp">Inquiry</a>
+<a href="inquiry">Inquiry</a>
 </div>
 
 <br><br>
@@ -60,8 +62,8 @@ Welcome :
 <a href="logout.jsp">Logout</a>
 </div>
 
+</div>
 </body>
 </html>
 
 
-<%@ page session="true" %>
